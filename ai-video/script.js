@@ -53,19 +53,19 @@ const CASE_STUDIES = [
     loop: "/ai-video/assets/videos/vacier.mp4", loopMobile: "/ai-video/assets/videos/vacier-m.mp4",
     film: "/ai-video/assets/videos/hero-vacier.mp4", filmMobile: "/ai-video/assets/videos/hero-vacier-m.mp4", poster: "/ai-video/assets/videos/hero-vacier.jpg",
     tag: "A New Year's ad set for men's jewellery.",
-    brief: "<b>The brief:</b> a New Year's sale ad set for a brand selling men's jewellery. Announce the sale without making the pieces feel discounted. <b>What we made:</b> a 16-second vertical film that ends on the sale card, plus stills for the campaign.",
+    brief: "<b>The brief:</b> a New Year's sale ad set for a brand selling men's jewellery. Announce the sale without making the pieces feel discounted. <b>What I made:</b> a 16-second vertical film that ends on the sale card, plus stills for the campaign.",
     stills: [1, 2, 3, 4, 5].map((i) => `/ai-video/assets/cases/vacier-${i}.jpg?v=3`) },
   { name: "Handbag brand", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-handbag-blur.jpg",
     loop: "/ai-video/assets/videos/handbag.mp4", loopMobile: "/ai-video/assets/videos/handbag-m.mp4",
     film: "/ai-video/assets/videos/hero-handbag.mp4", filmMobile: "/ai-video/assets/videos/hero-handbag-m.mp4", poster: "/ai-video/assets/videos/hero-handbag.jpg",
     tag: "A city ad set for a leather handbag.",
-    brief: "<b>The brief:</b> a campaign for a brand selling leather handbags. Show the bag as part of a confident city life, not as a product on a table. <b>What we made:</b> a 20-second vertical film that goes from the shop to the street and ends on the line “Made to be seen”, plus stills for the ad set.",
+    brief: "<b>The brief:</b> a campaign for a brand selling leather handbags. Show the bag as part of a confident city life, not as a product on a table. <b>What I made:</b> a 20-second vertical film that goes from the shop to the street and ends on the line “Made to be seen”, plus stills for the ad set.",
     stills: [1, 2, 3, 4, 5].map((i) => `/ai-video/assets/cases/handbag-${i}.jpg?v=2`) },
   { name: "Watchmaker", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-cascalia-blur.jpg",
     loop: "/ai-video/assets/videos/cascalia.mp4", loopMobile: "/ai-video/assets/videos/cascalia-m.mp4",
     film: "/ai-video/assets/videos/hero-cascalia.mp4", filmMobile: "/ai-video/assets/videos/hero-cascalia-m.mp4", poster: "/ai-video/assets/videos/hero-cascalia.jpg",
     tag: "A launch campaign with quiet luxury.",
-    brief: "<b>The brief:</b> a launch campaign for a young watchmaker that wanted to feel heritage-old, without a set, a car hire or a London shoot. <b>What we made:</b> an 11-second vertical film, three hooks and a set of stills for the ad set.",
+    brief: "<b>The brief:</b> a launch campaign for a young watchmaker that wanted to feel heritage-old, without a set, a car hire or a London shoot. <b>What I made:</b> an 11-second vertical film, three hooks and a set of stills for the ad set.",
     stills: [1, 2, 3, 4, 5].map((i) => `/ai-video/assets/cases/cascalia-${i}.jpg?v=4`) },
 ];
 
@@ -622,7 +622,7 @@ schedulePaint();
     if (!name) bad.push(f.name);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) bad.push(f.email);
     bad.forEach((i) => i.closest(".field").classList.add("bad"));
-    if (bad.length) { say(bad[0] === f.name ? "Add your name." : "Add an email we can reply to.", true); bad[0].focus(); return; }
+    if (bad.length) { say(bad[0] === f.name ? "Add your name." : "Add an email I can reply to.", true); bad[0].focus(); return; }
     const needs = [...f.querySelectorAll('input[name="need"]:checked')].map((i) => i.value).join(", ") || "Not sure yet";
     const data = { name, email, brand: f.brand.value.trim(), need: needs, message: f.message.value.trim() };
     const btn = f.querySelector("button");
@@ -631,8 +631,8 @@ schedulePaint();
       try {
         const r = await fetch(f.dataset.endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
         if (!r.ok) throw 0;
-        f.reset(); say("Thanks. We'll be in touch soon.");
-      } catch { say("That didn't go through. Try again or email us.", true); }
+        f.reset(); say("Thanks. I'll be in touch soon.");
+      } catch { say("That didn't go through. Try again or email me.", true); }
       btn.disabled = false;
       return;
     }
