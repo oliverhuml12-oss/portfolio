@@ -544,8 +544,8 @@ main { position: relative; z-index: 3; }
 }
 
 /* phone hero slideshow: slow zoom + drift, a different direction per slide */
-@keyframes kb0 { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.14) translate(-2%, 1%); } }
-@keyframes kb1 { from { transform: scale(1.14) translate(2%, 0); } to { transform: scale(1.03) translate(0, -1%); } }
-@keyframes kb2 { from { transform: scale(1.03) translate(1.5%, 1.5%); } to { transform: scale(1.15) translate(0, -1%); } }
-@keyframes kb3 { from { transform: scale(1.12) translate(-2%, -1%); } to { transform: scale(1.02) translate(1%, 0); } }
+@keyframes kb0 { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.05) translate(-1%, .5%); } }
+@keyframes kb1 { from { transform: scale(1.05) translate(1%, 0); } to { transform: scale(1) translate(0, 0); } }
+@keyframes kb2 { from { transform: scale(1) translate(.5%, .5%); } to { transform: scale(1.05) translate(0, -.5%); } }
+@keyframes kb3 { from { transform: scale(1.05) translate(-1%, -.5%); } to { transform: scale(1) translate(0, 0); } }
 @media (prefers-reduced-motion: reduce) { .hero-slide img { animation: none !important; } .hero-slide { transition-duration: .01s; } }

@@ -25,16 +25,13 @@ const HERO_START_MOBILE = 0;  // jewellery brand
 
 // Phone hero: stills that cross-fade behind the headline (slow zoom on each).
 //   pos – which part of the photo stays in view (CSS object-position)
-const HERO_SLIDES_MOBILE = [
-  { src: "/ai-video/assets/hero-m/slide-1.jpg", pos: "50% 20%" },  // watch on wrist
-  { src: "/ai-video/assets/hero-m/slide-2.jpg", pos: "50% 30%" },  // ring and bracelets
-  { src: "/ai-video/assets/hero-m/slide-3.jpg", pos: "50% 25%" },  // woman with handbag
-  { src: "/ai-video/assets/hero-m/slide-4.jpg", pos: "30% 40%" },  // watch on car door
-  { src: "/ai-video/assets/hero-m/slide-5.jpg", pos: "55% 40%" },  // handbag on chair
-  { src: "/ai-video/assets/hero-m/slide-6.jpg", pos: "60% 25%" },  // man in car
-  { src: "/ai-video/assets/hero-m/slide-7.jpg", pos: "55% 25%" },  // bracelet at the beach
-  { src: "/ai-video/assets/hero-m/slide-8.jpg", pos: "50% 30%" },  // courier app
-]
+const HERO_SLIDES_MOBILE = [   // tall photos only, so little gets cut off on a phone
+  { src: "/ai-video/assets/hero-m/slide-1.jpg", pos: "45% 50%" },  // watch on wrist
+  { src: "/ai-video/assets/hero-m/slide-2.jpg", pos: "55% 50%" },  // bracelet at the beach
+  { src: "/ai-video/assets/hero-m/slide-3.jpg", pos: "50% 50%" },  // woman with handbag
+  { src: "/ai-video/assets/hero-m/slide-4.jpg", pos: "40% 50%" },  // car on the street
+  { src: "/ai-video/assets/hero-m/slide-5.jpg", pos: "50% 50%" },  // handbag in the shop
+];
 const SLIDE_MS = 2800;
 
 // Past ads shown in the moving strips (3:4 portrait, short muted loops).
