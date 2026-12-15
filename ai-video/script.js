@@ -24,7 +24,7 @@ const HERO_START_DESKTOP = 0; // jewellery brand
 const HERO_START_MOBILE = 0;  // jewellery brand
 
 // Phone hero: one muted clip fills the first screen behind the text, on a loop.
-const HERO_VIDEO_MOBILE = { src: "/ai-video/assets/videos/compilation-m.mp4", poster: "/ai-video/assets/videos/compilation.jpg" };
+const HERO_VIDEO_MOBILE = { src: "/ai-video/assets/videos/compilation-hero-m.mp4", poster: "/ai-video/assets/videos/compilation.jpg" };
 
 // Past ads shown in the moving strips (3:4 portrait, short muted loops).
 //   src       – desktop file (480×640)
