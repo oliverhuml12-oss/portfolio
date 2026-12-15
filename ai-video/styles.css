@@ -224,11 +224,11 @@ main { position: relative; z-index: 3; }
   .nav .nav-links { display: none; }
   .hero { padding: 0 6% max(28px, 4svh); align-content: end; overflow: hidden; }
   .hero-bg { display: block; position: absolute; inset: 0; z-index: 0; background: #050806; }
-  .hero-slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; z-index: 0; transition: opacity 1.5s ease; }
+  .hero-slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; z-index: 0; transition: opacity .9s ease; }
   .hero-slide.on { opacity: 1; z-index: 1; }
   .hero-slide.off { z-index: 0; }
   .hero-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 35%; will-change: transform; }
-  .hero-slide.on img { animation: kb0 6.6s linear both; }
+  .hero-slide.on img { animation: kb0 4s linear both; }
   .hero-slide.k1.on img { animation-name: kb1; }
   .hero-slide.k2.on img { animation-name: kb2; }
   .hero-slide.k3.on img { animation-name: kb3; }
@@ -238,7 +238,6 @@ main { position: relative; z-index: 3; }
   .headline { text-align: left; font-size: min(6.1vw, 26px); line-height: 1.12; color: #9aa49d; }
   .headline .line:first-child { font-size: min(11.5vw, 48px); line-height: 1; letter-spacing: -.045em; margin: 0 0 6px; }
   .headline .line + .line { white-space: nowrap; letter-spacing: -.02em; }
-  .hero-sub { display: block; font-size: 15px; max-width: 32ch; }
   .hero-cta { margin-top: 8px; display: flex; flex-wrap: nowrap; gap: 10px; }
   .hero-cta .btn-primary { display: none; }
   .hero-cta .btn-outline { display: flex; flex: 7 1 0; min-height: 60px; font-size: 16px; background: rgba(255,255,255,.04); border-color: rgba(238,243,239,.35); }

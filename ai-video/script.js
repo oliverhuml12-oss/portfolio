@@ -26,14 +26,16 @@ const HERO_START_MOBILE = 0;  // jewellery brand
 // Phone hero: stills that cross-fade behind the headline (slow zoom on each).
 //   pos – which part of the photo stays in view (CSS object-position)
 const HERO_SLIDES_MOBILE = [
-  { src: "/ai-video/assets/hero-m/slide-1.jpg", pos: "50% 30%" },
-  { src: "/ai-video/assets/hero-m/slide-2.jpg", pos: "55% 30%" },
-  { src: "/ai-video/assets/hero-m/slide-3.jpg", pos: "50% 25%" },
-  { src: "/ai-video/assets/hero-m/slide-4.jpg", pos: "50% 40%" },
-  { src: "/ai-video/assets/hero-m/slide-5.jpg", pos: "45% 25%" },
-  { src: "/ai-video/assets/hero-m/slide-6.jpg", pos: "50% 35%" },
-];
-const SLIDE_MS = 5000;
+  { src: "/ai-video/assets/hero-m/slide-1.jpg", pos: "50% 20%" },  // watch on wrist
+  { src: "/ai-video/assets/hero-m/slide-2.jpg", pos: "50% 30%" },  // ring and bracelets
+  { src: "/ai-video/assets/hero-m/slide-3.jpg", pos: "50% 25%" },  // woman with handbag
+  { src: "/ai-video/assets/hero-m/slide-4.jpg", pos: "30% 40%" },  // watch on car door
+  { src: "/ai-video/assets/hero-m/slide-5.jpg", pos: "55% 40%" },  // handbag on chair
+  { src: "/ai-video/assets/hero-m/slide-6.jpg", pos: "60% 25%" },  // man in car
+  { src: "/ai-video/assets/hero-m/slide-7.jpg", pos: "55% 25%" },  // bracelet at the beach
+  { src: "/ai-video/assets/hero-m/slide-8.jpg", pos: "50% 30%" },  // courier app
+]
+const SLIDE_MS = 2800;
 
 // Past ads shown in the moving strips (3:4 portrait, short muted loops).
 //   src       – desktop file (480×640)
@@ -136,7 +138,7 @@ function heroBackground() {
     cur.classList.remove("on"); cur.offsetWidth;       // restart its zoom
     cur.classList.add("on");
     prev.classList.add("off");
-    setTimeout(() => prev.classList.remove("on", "off"), 1600);
+    setTimeout(() => prev.classList.remove("on", "off"), 1000);
   };
   const run = () => { clearInterval(timer); if (inView && slides.length > 1) timer = setInterval(next, SLIDE_MS); };
   run();
