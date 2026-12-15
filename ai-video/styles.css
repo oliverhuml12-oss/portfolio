@@ -166,6 +166,7 @@ main { position: relative; z-index: 3; }
 
 /* hero strip + reel slot exist only in the phone layout */
 .hero-strips { display: none; }
+.btn-contact, .hero-bg { display: none; }
 .reel-slot:empty { display: none; }
 
 /* ---------- PHONES (layout D): big headline, one moving strip, buttons — then
@@ -216,6 +217,25 @@ main { position: relative; z-index: 3; }
   .reel-slot { display: flex; justify-content: center; padding: 24px 0 8px; }
   .reel-slot .hero-video { height: auto; border-radius: 24px; justify-self: auto; }
   .info { padding-top: 24px; }
+
+  /* ---- PHONE HERO (layout C): hero videos full screen behind, text at the bottom ---- */
+  .nav-wrap { display: block; position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
+  .nav { width: 100%; padding: 18px 6% 0; }
+  .nav .nav-links { display: none; }
+  .hero { padding: 0 6% max(28px, 4svh); align-content: end; overflow: hidden; }
+  .hero-bg { display: block; position: absolute; inset: 0; z-index: 0; background: #050806; }
+  .hero-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,6,.45) 0%, transparent 16%, transparent 38%, rgba(5,8,6,.82) 64%, #050806 84%); }
+  .hero-copy { position: relative; z-index: 1; align-items: stretch; text-align: left; min-height: 0; gap: 16px; }
+  .headline { text-align: left; font-size: min(6.1vw, 26px); line-height: 1.12; color: #9aa49d; }
+  .headline .line:first-child { font-size: min(11.5vw, 48px); line-height: 1; letter-spacing: -.045em; margin: 0 0 6px; }
+  .headline .line + .line { white-space: nowrap; letter-spacing: -.02em; }
+  .hero-sub { display: block; font-size: 15px; max-width: 32ch; }
+  .hero-cta { margin-top: 8px; display: flex; flex-wrap: nowrap; gap: 10px; }
+  .hero-cta .btn-primary { display: none; }
+  .hero-cta .btn-outline { display: flex; flex: 7 1 0; min-height: 60px; font-size: 16px; background: rgba(255,255,255,.04); border-color: rgba(238,243,239,.35); }
+  .btn-contact { display: flex; flex: 3 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 60px; border-radius: 999px; background: var(--text); color: #06110a; font-size: 11px; font-weight: 500; letter-spacing: .01em; }
+  .btn-contact svg { width: 20px; height: 20px; }
 }
 
 

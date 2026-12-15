@@ -82,10 +82,47 @@ if (phoneLayout) {
   const slot = document.getElementById("reel");
   const cases = document.getElementById("cases");
   const frameEl = document.getElementById("heroVideo");
-  if (frameEl) frameEl.remove();                 // never loads the hero videos on phones
+  if (frameEl) frameEl.remove();                 // no big player on phones
   if (slot && cases) slot.replaceWith(cases);
   const work = document.querySelector('.hero-cta a[href="#work"]');
   if (work) work.setAttribute("href", "#cases");
+  const strips = document.querySelector(".hero-strips");
+  if (strips) strips.remove();                   // no moving strip on phones any more
+  heroBackground();
+}
+
+// Phones: the hero videos fill the whole first screen behind the text, muted,
+// one after another on a loop. No arrows, no progress bars, no sound.
+function heroBackground() {
+  const hero = document.getElementById("top");
+  if (!hero || !HERO_VIDEOS.length) return;
+  const bg = document.createElement("div");
+  bg.className = "hero-bg";
+  bg.setAttribute("aria-hidden", "true");
+  const v = document.createElement("video");
+  v.setAttribute("muted", ""); v.muted = true;
+  v.setAttribute("playsinline", ""); v.playsInline = true;
+  v.setAttribute("autoplay", "");
+  v.disablePictureInPicture = true;
+  v.preload = "auto";
+  bg.appendChild(v);
+  hero.prepend(bg);
+  let i = Math.min(HERO_START_MOBILE, HERO_VIDEOS.length - 1);
+  let inView = true;
+  const play = () => { if (inView && !reduceMotion) { const p = v.play(); if (p) p.catch(() => {}); } };
+  const load = (k) => {
+    i = (k + HERO_VIDEOS.length) % HERO_VIDEOS.length;
+    const it = HERO_VIDEOS[i];
+    v.poster = it.poster || "";
+    v.src = it.srcMobile || it.src;
+    play();
+  };
+  if (HERO_VIDEOS.length < 2) v.loop = true;
+  else v.addEventListener("ended", () => load(i + 1));
+  load(i);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) play(); else v.pause(); }, { threshold: 0.1 }).observe(bg);
+  }
 }
 
 // Older Safari (< 14) only has addListener on media queries
@@ -372,15 +409,7 @@ function makeTile(ad, { video, mobile }) {
 }
 
 if (phoneLayout) {
-  /* PHONE HERO STRIP: one horizontal row, self-running CSS loop, every ad once (duplicated for a seamless loop) */
-  tracks.forEach((t) => {
-    const frag = document.createDocumentFragment();
-    [0, 1].forEach(() => ADS.forEach((ad) => frag.appendChild(makeTile(ad, { video: true, mobile: true }))));
-    t.appendChild(frag);
-  });
-  const hs = document.querySelector(".hero-strips");
-  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => hs.classList.toggle("in-view", e.isIntersecting)).observe(hs);
-  else hs.classList.add("in-view");
+  /* phones: no strips (the hero videos play full screen behind the headline) */
 } else if (isLite) {
   /* TOUCH TABLETS: compromise for smoothness
      - strips loop on their own with a CSS animation (runs on the GPU compositor,
