@@ -23,6 +23,18 @@ const HERO_VIDEOS = [
 const HERO_START_DESKTOP = 0; // jewellery brand
 const HERO_START_MOBILE = 0;  // jewellery brand
 
+// Phone hero: stills that cross-fade behind the headline (slow zoom on each).
+//   pos – which part of the photo stays in view (CSS object-position)
+const HERO_SLIDES_MOBILE = [
+  { src: "/ai-video/assets/hero-m/slide-1.jpg", pos: "50% 30%" },
+  { src: "/ai-video/assets/hero-m/slide-2.jpg", pos: "55% 30%" },
+  { src: "/ai-video/assets/hero-m/slide-3.jpg", pos: "50% 25%" },
+  { src: "/ai-video/assets/hero-m/slide-4.jpg", pos: "50% 40%" },
+  { src: "/ai-video/assets/hero-m/slide-5.jpg", pos: "45% 25%" },
+  { src: "/ai-video/assets/hero-m/slide-6.jpg", pos: "50% 35%" },
+];
+const SLIDE_MS = 5000;
+
 // Past ads shown in the moving strips (3:4 portrait, short muted loops).
 //   src       – desktop file (480×640)
 //   srcMobile – smaller file for phones (360×480); falls back to src
@@ -91,37 +103,45 @@ if (phoneLayout) {
   heroBackground();
 }
 
-// Phones: the hero videos fill the whole first screen behind the text, muted,
-// one after another on a loop. No arrows, no progress bars, no sound.
+// Phones: a slideshow of stills fills the first screen behind the text.
+// Slides cross-fade; each one slowly zooms and drifts while it's on screen.
 function heroBackground() {
   const hero = document.getElementById("top");
-  if (!hero || !HERO_VIDEOS.length) return;
+  if (!hero || !HERO_SLIDES_MOBILE.length) return;
   const bg = document.createElement("div");
   bg.className = "hero-bg";
   bg.setAttribute("aria-hidden", "true");
-  const v = document.createElement("video");
-  v.setAttribute("muted", ""); v.muted = true;
-  v.setAttribute("playsinline", ""); v.playsInline = true;
-  v.setAttribute("autoplay", "");
-  v.disablePictureInPicture = true;
-  v.preload = "auto";
-  bg.appendChild(v);
+  const slides = HERO_SLIDES_MOBILE.map((s, k) => {
+    const el = document.createElement("div");
+    el.className = "hero-slide k" + (k % 4);
+    const img = document.createElement("img");
+    img.alt = "";
+    img.decoding = "async";
+    img.style.objectPosition = s.pos || "50% 30%";
+    if (k === 0) { img.src = s.src; img.fetchPriority = "high"; } else img.dataset.src = s.src;
+    el.appendChild(img);
+    bg.appendChild(el);
+    return el;
+  });
   hero.prepend(bg);
-  let i = Math.min(HERO_START_MOBILE, HERO_VIDEOS.length - 1);
-  let inView = true;
-  const play = () => { if (inView && !reduceMotion) { const p = v.play(); if (p) p.catch(() => {}); } };
-  const load = (k) => {
-    i = (k + HERO_VIDEOS.length) % HERO_VIDEOS.length;
-    const it = HERO_VIDEOS[i];
-    v.poster = it.poster || "";
-    v.src = it.srcMobile || it.src;
-    play();
+  const loadImg = (k) => { const img = slides[k].firstChild; if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; } };
+  let i = 0, timer = 0, inView = true;
+  slides[0].classList.add("on");
+  loadImg(1 % slides.length);
+  const next = () => {
+    const prev = slides[i];
+    i = (i + 1) % slides.length;
+    const cur = slides[i];
+    loadImg((i + 1) % slides.length);
+    cur.classList.remove("on"); cur.offsetWidth;       // restart its zoom
+    cur.classList.add("on");
+    prev.classList.add("off");
+    setTimeout(() => prev.classList.remove("on", "off"), 1600);
   };
-  if (HERO_VIDEOS.length < 2) v.loop = true;
-  else v.addEventListener("ended", () => load(i + 1));
-  load(i);
+  const run = () => { clearInterval(timer); if (inView && slides.length > 1) timer = setInterval(next, SLIDE_MS); };
+  run();
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) play(); else v.pause(); }, { threshold: 0.1 }).observe(bg);
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; bg.classList.toggle("paused", !inView); run(); }, { threshold: 0.1 }).observe(bg);
   }
 }
 

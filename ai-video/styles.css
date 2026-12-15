@@ -224,8 +224,16 @@ main { position: relative; z-index: 3; }
   .nav .nav-links { display: none; }
   .hero { padding: 0 6% max(28px, 4svh); align-content: end; overflow: hidden; }
   .hero-bg { display: block; position: absolute; inset: 0; z-index: 0; background: #050806; }
-  .hero-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,6,.45) 0%, transparent 16%, transparent 38%, rgba(5,8,6,.82) 64%, #050806 84%); }
+  .hero-slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; z-index: 0; transition: opacity 1.5s ease; }
+  .hero-slide.on { opacity: 1; z-index: 1; }
+  .hero-slide.off { z-index: 0; }
+  .hero-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 35%; will-change: transform; }
+  .hero-slide.on img { animation: kb0 6.6s linear both; }
+  .hero-slide.k1.on img { animation-name: kb1; }
+  .hero-slide.k2.on img { animation-name: kb2; }
+  .hero-slide.k3.on img { animation-name: kb3; }
+  .hero-bg.paused img { animation-play-state: paused !important; }
+  .hero-bg::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(5,8,6,.5) 0%, rgba(5,8,6,.08) 14%, rgba(5,8,6,.1) 30%, rgba(5,8,6,.78) 50%, rgba(5,8,6,.96) 64%, #050806 76%); }
   .hero-copy { position: relative; z-index: 1; align-items: stretch; text-align: left; min-height: 0; gap: 16px; }
   .headline { text-align: left; font-size: min(6.1vw, 26px); line-height: 1.12; color: #9aa49d; }
   .headline .line:first-child { font-size: min(11.5vw, 48px); line-height: 1; letter-spacing: -.045em; margin: 0 0 6px; }
@@ -535,3 +543,10 @@ main { position: relative; z-index: 3; }
   .cf-case { transition: none; }
   .cf-rise { transition: none; opacity: 1; transform: none; }
 }
+
+/* phone hero slideshow: slow zoom + drift, a different direction per slide */
+@keyframes kb0 { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.14) translate(-2%, 1%); } }
+@keyframes kb1 { from { transform: scale(1.14) translate(2%, 0); } to { transform: scale(1.03) translate(0, -1%); } }
+@keyframes kb2 { from { transform: scale(1.03) translate(1.5%, 1.5%); } to { transform: scale(1.15) translate(0, -1%); } }
+@keyframes kb3 { from { transform: scale(1.12) translate(-2%, -1%); } to { transform: scale(1.02) translate(1%, 0); } }
+@media (prefers-reduced-motion: reduce) { .hero-slide img { animation: none !important; } .hero-slide { transition-duration: .01s; } }
