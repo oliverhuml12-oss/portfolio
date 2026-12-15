@@ -57,7 +57,7 @@ a { color: inherit; text-decoration: none; }
 .nav .logo { height: 22px; color: #d5ddd7; opacity: .9; transition: opacity .2s; }
 .nav .logo:hover { opacity: 1; }
 .logo-footer { height: auto; }
-.wordmark { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+.wordmark { font-family: "Outfit", Inter, sans-serif; font-weight: 300; font-size: 25px; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
 .nav .logo { height: auto; }
 .logo-footer .wordmark { font-size: 34px; }
 .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
