@@ -8,7 +8,7 @@
 //   aspect          – width / height of the video; the frame animates to this shape
 //   poster          – first frame; backdrop – small blurred image (fallback fill while resizing)
 const HERO_VIDEOS = [
-  { label: "Men's jewellery brand – New Year ad set", aspect: 9 / 16, src: "/ai-video/assets/videos/hero-vacier.mp4", srcMobile: "/ai-video/assets/videos/hero-vacier-m.mp4",
+  { label: "Men's jewellery – New Year ad set", aspect: 9 / 16, src: "/ai-video/assets/videos/hero-vacier.mp4", srcMobile: "/ai-video/assets/videos/hero-vacier-m.mp4",
     poster: "/ai-video/assets/videos/hero-vacier.jpg",    backdrop: "/ai-video/assets/videos/hero-vacier-blur.jpg" },
   { label: "Handbag brand – city ad set", aspect: 9 / 16, src: "/ai-video/assets/videos/hero-handbag.mp4", srcMobile: "/ai-video/assets/videos/hero-handbag-m.mp4",
     poster: "/ai-video/assets/videos/hero-handbag.jpg",   backdrop: "/ai-video/assets/videos/hero-handbag-blur.jpg" },
@@ -35,7 +35,7 @@ const HERO_VIDEO_MOBILE = { src: "/ai-video/assets/videos/compilation-hero-m.mp4
 // v = version tag; bump it when you replace a file with the same name (busts browser caches)
 const real = (name, v) => { const q = v ? `?v=${v}` : ""; return { src: `/ai-video/assets/videos/${name}.mp4${q}`, srcMobile: `/ai-video/assets/videos/${name}-m.mp4${q}`, poster: `/ai-video/assets/videos/${name}.jpg${q}` }; };
 const ADS = [
-  { label: "Men's jewellery brand", ...real("vacier") },    // real ad (9:16, cropped to the tile shape)
+  { label: "Men's jewellery", ...real("vacier") },    // real ad (9:16, cropped to the tile shape)
   { label: "Handbag brand",       ...real("handbag") },   // real ad (9:16, cropped to the tile shape)
   { label: "Ecom watch store",    ...real("cascalia") },  // real ad (9:16, cropped to the tile shape)
   { label: "Candle brand",        ...real("candle-1") },  // real ad
@@ -52,7 +52,7 @@ const ADS = [
 // Names are generic on purpose (no client brand names on the site).
 // PLACEHOLDER COPY: taglines and briefs are drafts. Replace them with the real story.
 const CASE_STUDIES = [
-  { name: "Men's jewellery brand", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-vacier-blur.jpg",
+  { name: "Men's jewellery", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-vacier-blur.jpg",
     loop: "/ai-video/assets/videos/vacier.mp4", loopMobile: "/ai-video/assets/videos/vacier-m.mp4",
     film: "/ai-video/assets/videos/hero-vacier.mp4", filmMobile: "/ai-video/assets/videos/hero-vacier-m.mp4", poster: "/ai-video/assets/videos/hero-vacier.jpg",
     tag: "A New Year's ad set for men's jewellery.",
