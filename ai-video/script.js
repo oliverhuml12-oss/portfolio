@@ -8,11 +8,11 @@
 //   aspect          – width / height of the video; the frame animates to this shape
 //   poster          – first frame; backdrop – small blurred image (fallback fill while resizing)
 const HERO_VIDEOS = [
-  { label: "Jewellery brand – New Year ad set", aspect: 9 / 16, src: "/ai-video/assets/videos/hero-vacier.mp4", srcMobile: "/ai-video/assets/videos/hero-vacier-m.mp4",
+  { label: "Men's jewellery brand – New Year ad set", aspect: 9 / 16, src: "/ai-video/assets/videos/hero-vacier.mp4", srcMobile: "/ai-video/assets/videos/hero-vacier-m.mp4",
     poster: "/ai-video/assets/videos/hero-vacier.jpg",    backdrop: "/ai-video/assets/videos/hero-vacier-blur.jpg" },
   { label: "Handbag brand – city ad set", aspect: 9 / 16, src: "/ai-video/assets/videos/hero-handbag.mp4", srcMobile: "/ai-video/assets/videos/hero-handbag-m.mp4",
     poster: "/ai-video/assets/videos/hero-handbag.jpg",   backdrop: "/ai-video/assets/videos/hero-handbag-blur.jpg" },
-  { label: "Watchmaker – launch campaign", aspect: 9 / 16, src: "/ai-video/assets/videos/hero-cascalia.mp4", srcMobile: "/ai-video/assets/videos/hero-cascalia-m.mp4",
+  { label: "Ecom watch store – launch campaign", aspect: 9 / 16, src: "/ai-video/assets/videos/hero-cascalia.mp4", srcMobile: "/ai-video/assets/videos/hero-cascalia-m.mp4",
     poster: "/ai-video/assets/videos/hero-cascalia.jpg",  backdrop: "/ai-video/assets/videos/hero-cascalia-blur.jpg" },
   { label: "Courier app – recruitment ad set", aspect: 3 / 4, src: "/ai-video/assets/videos/hero-pedl.mp4", srcMobile: "/ai-video/assets/videos/hero-pedl-m.mp4",
     poster: "/ai-video/assets/videos/hero-pedl.jpg",      backdrop: "/ai-video/assets/videos/hero-pedl-blur.jpg" },
@@ -35,9 +35,9 @@ const HERO_VIDEO_MOBILE = { src: "/ai-video/assets/videos/compilation-hero-m.mp4
 // v = version tag; bump it when you replace a file with the same name (busts browser caches)
 const real = (name, v) => { const q = v ? `?v=${v}` : ""; return { src: `/ai-video/assets/videos/${name}.mp4${q}`, srcMobile: `/ai-video/assets/videos/${name}-m.mp4${q}`, poster: `/ai-video/assets/videos/${name}.jpg${q}` }; };
 const ADS = [
-  { label: "Jewellery brand",     ...real("vacier") },    // real ad (9:16, cropped to the tile shape)
+  { label: "Men's jewellery brand", ...real("vacier") },    // real ad (9:16, cropped to the tile shape)
   { label: "Handbag brand",       ...real("handbag") },   // real ad (9:16, cropped to the tile shape)
-  { label: "Watchmaker",          ...real("cascalia") },  // real ad (9:16, cropped to the tile shape)
+  { label: "Ecom watch store",    ...real("cascalia") },  // real ad (9:16, cropped to the tile shape)
   { label: "Candle brand",        ...real("candle-1") },  // real ad
   { label: "Driving school", ...real("autoskola") },       // real ad
   { label: "Craft brewery",       ...real("pivo", 3), wide: true }, // real ad, 16:9 → wide tile
@@ -52,23 +52,23 @@ const ADS = [
 // Names are generic on purpose (no client brand names on the site).
 // PLACEHOLDER COPY: taglines and briefs are drafts. Replace them with the real story.
 const CASE_STUDIES = [
-  { name: "Jewellery brand", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-vacier-blur.jpg",
+  { name: "Men's jewellery brand", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-vacier-blur.jpg",
     loop: "/ai-video/assets/videos/vacier.mp4", loopMobile: "/ai-video/assets/videos/vacier-m.mp4",
     film: "/ai-video/assets/videos/hero-vacier.mp4", filmMobile: "/ai-video/assets/videos/hero-vacier-m.mp4", poster: "/ai-video/assets/videos/hero-vacier.jpg",
     tag: "A New Year's ad set for men's jewellery.",
-    brief: "<b>The brief:</b> a New Year's sale ad set for a brand selling men's jewellery. Announce the sale without making the pieces feel discounted. <b>What I made:</b> a 16-second vertical film that ends on the sale card, plus stills for the campaign.",
+    brief: "<b>The brief:</b> a New Year's sale ad set for a brand selling men's jewellery. Announce the sale without making the pieces feel discounted. <b>Compared to a shoot:</b> a beach at golden hour, a model, a drone and a camera crew would normally take a full production day and budget. None of it was booked here.",
     stills: [1, 2, 3, 4, 5].map((i) => `/ai-video/assets/cases/vacier-${i}.jpg?v=3`) },
   { name: "Handbag brand", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-handbag-blur.jpg",
     loop: "/ai-video/assets/videos/handbag.mp4", loopMobile: "/ai-video/assets/videos/handbag-m.mp4",
     film: "/ai-video/assets/videos/hero-handbag.mp4", filmMobile: "/ai-video/assets/videos/hero-handbag-m.mp4", poster: "/ai-video/assets/videos/hero-handbag.jpg",
     tag: "A city ad set for a leather handbag.",
-    brief: "<b>The brief:</b> a campaign for a brand selling leather handbags. Show the bag as part of a confident city life, not as a product on a table. <b>What I made:</b> a 20-second vertical film that goes from the shop to the street and ends on the line “Made to be seen”, plus stills for the ad set.",
+    brief: "<b>The brief:</b> a campaign for a brand selling leather handbags. Show the bag as part of a confident city life, not as a product on a table. <b>Compared to a shoot:</b> a boutique, city streets, a café, a model, styling and a crew for the day. That is the kind of production this ad set skipped entirely.",
     stills: [1, 2, 3, 4, 5].map((i) => `/ai-video/assets/cases/handbag-${i}.jpg?v=2`) },
-  { name: "Watchmaker", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-cascalia-blur.jpg",
+  { name: "Ecom watch store", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-cascalia-blur.jpg",
     loop: "/ai-video/assets/videos/cascalia.mp4", loopMobile: "/ai-video/assets/videos/cascalia-m.mp4",
     film: "/ai-video/assets/videos/hero-cascalia.mp4", filmMobile: "/ai-video/assets/videos/hero-cascalia-m.mp4", poster: "/ai-video/assets/videos/hero-cascalia.jpg",
     tag: "A launch campaign with quiet luxury.",
-    brief: "<b>The brief:</b> a launch campaign for a young watchmaker that wanted to feel heritage-old, without a set, a car hire or a London shoot. <b>What I made:</b> an 11-second vertical film, three hooks and a set of stills for the ad set.",
+    brief: "<b>The brief:</b> a launch campaign for an online watch store that wanted to feel heritage-old. <b>Compared to a shoot:</b> a classic car, a London street, a model and a crew would mean hire fees, permits and travel. The ad set got the same look without any of them.",
     stills: [1, 2, 3, 4, 5].map((i) => `/ai-video/assets/cases/cascalia-${i}.jpg?v=4`) },
 ];
 
@@ -660,7 +660,7 @@ schedulePaint();
       return;
     }
     const body = `Name: ${data.name}\nEmail: ${data.email}\nBrand: ${data.brand}\nNeeds: ${data.need}\n\n${data.message}`;
-    location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent("Ad concept inquiry – " + (data.brand || data.name))}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent("Project inquiry – " + (data.brand || data.name))}&body=${encodeURIComponent(body)}`;
     say("Your email app should open with everything filled in.");
   });
 })();
