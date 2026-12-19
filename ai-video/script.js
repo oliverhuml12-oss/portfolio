@@ -619,48 +619,69 @@ schedulePaint();
 })();
 
 // ---------- What we do: the spot clip plays only while on screen ----------
+// Starts from the middle of the clip the first time, so people scrolling by see mostly the second half.
 (() => {
   const v = document.querySelector(".wwd-media video[data-src]");
   if (!v) return;
   const small = matchMedia("(max-width: 820px)").matches;
-  const load = () => { if (!v.src) { v.src = v.dataset.src + (small ? "-m" : "") + ".mp4"; } };
-  if (!("IntersectionObserver" in window)) { load(); v.play().catch(() => {}); return; }
+  v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
+  v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+  v.disablePictureInPicture = true;
+  let visible = false, seeked = false;
+  const toMiddle = () => { if (!seeked && v.duration && isFinite(v.duration)) { seeked = true; try { v.currentTime = v.duration / 2; } catch (e) {} } };
+  const play = () => { if (!visible || reduceMotion) return; const p = v.play(); if (p) p.catch(() => {}); };
+  v.addEventListener("loadedmetadata", () => { toMiddle(); play(); });
+  v.addEventListener("canplay", play);
+  const load = () => { if (!v.src) { v.preload = "auto"; v.src = v.dataset.src + (small ? "-m" : "") + ".mp4"; v.load(); } };
+  // iPhones in low-power mode can block autoplay: try again on the first touch or scroll
+  const nudge = () => { if (visible && v.paused) play(); };
+  ["touchstart", "scroll", "click"].forEach((t) => addEventListener(t, nudge, { passive: true }));
+  if (!("IntersectionObserver" in window)) { visible = true; load(); play(); return; }
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { load(); v.play().catch(() => {}); } else v.pause();
+    visible = e.isIntersecting;
+    if (visible) { load(); toMiddle(); play(); } else v.pause();
   }, { rootMargin: "200px 0px" }).observe(v);
 })();
 
 // ---------- Inquiry form ----------
-// With data-endpoint set (e.g. a Formspree URL) it posts there; otherwise it opens an email draft.
+// Saves each inquiry to the "inquiries" table of the Supabase project "AI video".
+// The publishable key below can only ADD rows (row-level security); nobody can read them through it.
 (() => {
   const f = document.getElementById("inquiry");
   if (!f) return;
+  const SUPABASE_URL = "https://mqwfnghxthlozdvbgipb.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_xLL8RlAFLhhUfBYs4aJLoQ_iKAPsvEH";
   const msg = f.querySelector(".form-msg");
   const say = (t, err) => { msg.textContent = t; msg.classList.toggle("err", !!err); };
   f.addEventListener("input", (e) => { const fl = e.target.closest(".field"); if (fl) fl.classList.remove("bad"); if (msg.classList.contains("err")) say(""); });
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (f.website && f.website.value) { f.reset(); say("Thanks. I'll be in touch soon."); return; } // spam trap
     const name = f.name.value.trim(), email = f.email.value.trim();
     const bad = [];
     if (!name) bad.push(f.name);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) bad.push(f.email);
     bad.forEach((i) => i.closest(".field").classList.add("bad"));
     if (bad.length) { say(bad[0] === f.name ? "Add your name." : "Add an email I can reply to.", true); bad[0].focus(); return; }
-    const needs = [...f.querySelectorAll('input[name="need"]:checked')].map((i) => i.value).join(", ") || "Not sure yet";
-    const data = { name, email, brand: f.brand.value.trim(), need: needs, message: f.message.value.trim() };
-    const btn = f.querySelector("button");
-    if (f.dataset.endpoint) {
-      btn.disabled = true; say("Sending…");
-      try {
-        const r = await fetch(f.dataset.endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-        if (!r.ok) throw 0;
-        f.reset(); say("Thanks. I'll be in touch soon.");
-      } catch { say("That didn't go through. Try again or email me.", true); }
-      btn.disabled = false;
-      return;
+    const row = {
+      name: name.slice(0, 200), email: email.slice(0, 320),
+      brand: f.brand.value.trim().slice(0, 500) || null,
+      needs: [...f.querySelectorAll('input[name="need"]:checked')].map((i) => i.value),
+      message: f.message.value.trim().slice(0, 5000) || null,
+    };
+    const btn = f.querySelector("button[type=submit]");
+    btn.disabled = true; say("Sending…");
+    try {
+      const r = await fetch(SUPABASE_URL + "/rest/v1/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, Prefer: "return=minimal" },
+        body: JSON.stringify(row),
+      });
+      if (!r.ok) throw new Error(r.status);
+      f.reset(); say("Thanks. I'll be in touch soon.");
+    } catch {
+      say("That didn't go through. Try again, or email me at oliverhuml12@gmail.com.", true);
     }
-    const body = `Name: ${data.name}\nEmail: ${data.email}\nBrand: ${data.brand}\nNeeds: ${data.need}\n\n${data.message}`;
-    location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent("Project inquiry – " + (data.brand || data.name))}&body=${encodeURIComponent(body)}`;
-    say("Your email app should open with everything filled in.");
+    btn.disabled = false;
   });
 })();
