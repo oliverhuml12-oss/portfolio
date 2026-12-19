@@ -619,7 +619,7 @@ schedulePaint();
 })();
 
 // ---------- What we do: the spot clip plays only while on screen ----------
-// Starts from the middle of the clip the first time, so people scrolling by see mostly the second half.
+// The clip (compilation-spot) is cut to start on the beach shot, so it starts and loops from there.
 (() => {
   const v = document.querySelector(".wwd-media video[data-src]");
   if (!v) return;
@@ -627,10 +627,9 @@ schedulePaint();
   v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
   v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
   v.disablePictureInPicture = true;
-  let visible = false, seeked = false;
-  const toMiddle = () => { if (!seeked && v.duration && isFinite(v.duration)) { seeked = true; try { v.currentTime = v.duration / 2; } catch (e) {} } };
+  let visible = false;
   const play = () => { if (!visible || reduceMotion) return; const p = v.play(); if (p) p.catch(() => {}); };
-  v.addEventListener("loadedmetadata", () => { toMiddle(); play(); });
+  v.addEventListener("loadedmetadata", play);
   v.addEventListener("canplay", play);
   const load = () => { if (!v.src) { v.preload = "auto"; v.src = v.dataset.src + (small ? "-m" : "") + ".mp4"; v.load(); } };
   // iPhones in low-power mode can block autoplay: try again on the first touch or scroll
@@ -639,7 +638,7 @@ schedulePaint();
   if (!("IntersectionObserver" in window)) { visible = true; load(); play(); return; }
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    if (visible) { load(); toMiddle(); play(); } else v.pause();
+    if (visible) { load(); play(); } else v.pause();
   }, { rootMargin: "200px 0px" }).observe(v);
 })();
 
@@ -652,6 +651,24 @@ schedulePaint();
   const SUPABASE_URL = "https://mqwfnghxthlozdvbgipb.supabase.co";
   const SUPABASE_KEY = "sb_publishable_xLL8RlAFLhhUfBYs4aJLoQ_iKAPsvEH";
   const msg = f.querySelector(".form-msg");
+  // after a successful send: the fields fade out, the panel shrinks, a check mark draws itself
+  const showSent = () => {
+    const from = f.offsetHeight;
+    f.classList.add("is-leaving");
+    setTimeout(() => {
+      [...f.children].forEach((c) => { c.style.display = "none"; });
+      const done = document.createElement("div");
+      done.className = "sent"; done.setAttribute("role", "status");
+      done.innerHTML = '<svg class="sent-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L37.5 19"/></svg>' +
+        '<p class="sent-title">Sent.</p><p class="sent-sub">Thanks for reaching out. I\'ll get back to you within a few days.</p>';
+      f.appendChild(done);
+      const to = f.offsetHeight;
+      f.style.height = from + "px"; f.offsetHeight; // start from the old height
+      f.classList.remove("is-leaving"); f.classList.add("is-sent");
+      f.style.height = to + "px";
+      setTimeout(() => { f.style.height = ""; }, 600);
+    }, reduceMotion ? 0 : 380);
+  };
   const say = (t, err) => { msg.textContent = t; msg.classList.toggle("err", !!err); };
   f.addEventListener("input", (e) => { const fl = e.target.closest(".field"); if (fl) fl.classList.remove("bad"); if (msg.classList.contains("err")) say(""); });
   f.addEventListener("submit", async (e) => {
@@ -678,7 +695,8 @@ schedulePaint();
         body: JSON.stringify(row),
       });
       if (!r.ok) throw new Error(r.status);
-      f.reset(); say("Thanks. I'll be in touch soon.");
+      f.reset(); say(""); showSent();
+      return;
     } catch {
       say("That didn't go through. Try again, or email me at oliverhuml12@gmail.com.", true);
     }
