@@ -698,7 +698,7 @@ schedulePaint();
       f.reset(); say(""); showSent();
       return;
     } catch {
-      say("That didn't go through. Try again, or email me at oliverhuml12@gmail.com.", true);
+      say("That didn't go through. Try again, or email me at contact@oliverhuml.com.", true);
     }
     btn.disabled = false;
   });
