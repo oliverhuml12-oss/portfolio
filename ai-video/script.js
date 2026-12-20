@@ -147,13 +147,13 @@ function paintLights() {
   const height = (id) => { const el = document.getElementById(id); return el ? el.offsetHeight : 0; };
   const R = Math.min(Math.max(W * 0.42, 300), 620);
   const lights = [
-    // [x, y, radius, rgb, strength]
-    [W * 0.06, top("top") + 40,                        R * 1.05, [31, 224, 122], 0.42],
-    [W * 0.98, top("top") + height("top") * 0.62,      R,        [168, 255, 62], 0.2],
-    [W * 0.86, top(phoneLayout ? "cases" : "work") + height(phoneLayout ? "cases" : "work") * 0.35, R * 0.9,  [31, 224, 122], 0.32],
-    [W * 0.14, top(phoneLayout ? "cases" : "work") + height(phoneLayout ? "cases" : "work") * 0.95, R * 0.85, [11, 143, 85],  0.5],
-    [W * 0.5,  top("contact") - 180,                   R * 0.8,  [31, 224, 122], 0.18],
-    [W * 0.55, top("contact") + height("contact") * 0.4, R * 1.1, [31, 224, 122], 0.2],
+    // [x, y, radius, rgb, strength]  (lime #E1FC5A, matching the Instagram; olive for the deep light)
+    [W * 0.06, top("top") + 40,                        R * 1.05, [225, 252, 90], 0.24],
+    [W * 0.98, top("top") + height("top") * 0.62,      R,        [225, 252, 90], 0.12],
+    [W * 0.86, top(phoneLayout ? "cases" : "work") + height(phoneLayout ? "cases" : "work") * 0.35, R * 0.9,  [225, 252, 90], 0.18],
+    [W * 0.14, top(phoneLayout ? "cases" : "work") + height(phoneLayout ? "cases" : "work") * 0.95, R * 0.85, [120, 140, 24], 0.34],
+    [W * 0.5,  top("contact") - 180,                   R * 0.8,  [225, 252, 90], 0.1],
+    [W * 0.55, top("contact") + height("contact") * 0.4, R * 1.1, [225, 252, 90], 0.12],
   ];
   for (const [x, y, r, [cr, cg, cb], a] of lights) {
     const g = ctx.createRadialGradient(x * scale, y * scale, 0, x * scale, y * scale, r * scale);

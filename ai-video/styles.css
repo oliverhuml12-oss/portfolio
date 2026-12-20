@@ -4,7 +4,6 @@
   --muted: #a3ada6;
   --green: #E1FC5A;   /* highlight: lime, same as the Instagram */
   --ink: #0A0A0A;     /* text on lime */
-  --glow: 31, 224, 122; /* background light (green) */
   --lime: #a8ff3e;    /* secondary light */
   --deep: #0b8f55;    /* deep green light */
   --glass-bg: rgba(255, 255, 255, 0.055);
@@ -312,7 +311,7 @@ main { position: relative; z-index: 3; }
 .w90 { width: 90%; } .w85 { width: 85%; } .w82 { width: 82%; } .w75 { width: 75%; } .w60 { width: 60%; }
 .tier { padding: 32px; gap: 16px; min-height: 360px; }
 .tier hr { border: 0; height: 1px; background: rgba(255,255,255,.1); margin: 8px 0; width: 100%; }
-.tier.featured { border-color: var(--green); box-shadow: 0 0 60px rgba(31,224,122,.2); }
+.tier.featured { border-color: var(--green); box-shadow: 0 0 60px rgba(225,252,90,.15); }
 .t-name { width: 40%; height: 16px; background: rgba(255,255,255,.18); }
 .t-price { width: 55%; height: 48px; border-radius: 10px; background: rgba(255,255,255,.14); }
 .fill { flex: 1; }
