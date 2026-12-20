@@ -650,6 +650,8 @@ schedulePaint();
   if (!f) return;
   const SUPABASE_URL = "https://mqwfnghxthlozdvbgipb.supabase.co";
   const SUPABASE_KEY = "sb_publishable_xLL8RlAFLhhUfBYs4aJLoQ_iKAPsvEH";
+  // Web3Forms access key: e-mails each inquiry to the address registered with this key (public by design)
+  const WEB3FORMS_KEY = "e761f3a2-78d2-407f-9b2f-bf4f08c9e10f";
   const msg = f.querySelector(".form-msg");
   // after a successful send: the fields fade out, the panel shrinks, a check mark draws itself
   const showSent = () => {
@@ -688,18 +690,31 @@ schedulePaint();
     };
     const btn = f.querySelector("button[type=submit]");
     btn.disabled = true; say("Sending…");
-    try {
-      const r = await fetch(SUPABASE_URL + "/rest/v1/inquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, Prefer: "return=minimal" },
-        body: JSON.stringify(row),
-      });
-      if (!r.ok) throw new Error(r.status);
+    // 1) save to Supabase  2) e-mail via Web3Forms. Both run at once; "Sent" shows if either worked.
+    const toSupabase = fetch(SUPABASE_URL + "/rest/v1/inquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, Prefer: "return=minimal" },
+      body: JSON.stringify(row),
+    }).then((r) => { if (!r.ok) throw new Error("supabase " + r.status); });
+    const toEmail = fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: "New inquiry from " + row.name + (row.brand ? " (" + row.brand + ")" : "") + " – oliverhuml.com/ai-video",
+        from_name: "oliverhuml.com/ai-video",
+        replyto: row.email,
+        Name: row.name, Email: row.email, Brand: row.brand || "–",
+        "What they need": row.needs.length ? row.needs.join(", ") : "Not sure yet",
+        Message: row.message || "–",
+      }),
+    }).then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok || j.success === false) throw new Error("web3forms " + r.status); });
+    const results = await Promise.allSettled([toSupabase, toEmail]);
+    if (results.some((x) => x.status === "fulfilled")) {
       f.reset(); say(""); showSent();
       return;
-    } catch {
-      say("That didn't go through. Try again, or email me at contact@oliverhuml.com.", true);
     }
+    say("That didn't go through. Try again, or email me at contact@oliverhuml.com.", true);
     btn.disabled = false;
   });
 })();
