@@ -52,19 +52,19 @@ const ADS = [
 // Names are generic on purpose (no client brand names on the site).
 // PLACEHOLDER COPY: taglines and briefs are drafts. Replace them with the real story.
 const CASE_STUDIES = [
-  { name: "Men's jewellery", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-vacier-blur.jpg",
+  { name: "Men's jewellery", ref: "/ai-video/assets/cases/ref/vacier-ref.jpg", refAlt: "Product reference: ring and cuff bracelet, front and back of the hand", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-vacier-blur.jpg",
     loop: "/ai-video/assets/videos/vacier.mp4", loopMobile: "/ai-video/assets/videos/vacier-m.mp4",
     film: "/ai-video/assets/videos/hero-vacier.mp4", filmMobile: "/ai-video/assets/videos/hero-vacier-m.mp4", poster: "/ai-video/assets/videos/hero-vacier.jpg",
     tag: "A New Year's ad set for men's jewellery.",
     brief: "<b>The brief:</b> a New Year's sale ad set for a brand selling men's jewellery. Announce the sale without making the pieces feel discounted. <b>Compared to a shoot:</b> a beach at golden hour, a model, a drone and a camera crew would normally take a full production day and budget. None of it was booked here.",
     stills: [1, 2, 3, 4, 5].map((i) => `/ai-video/assets/cases/vacier-${i}.jpg?v=3`) },
-  { name: "Handbag brand", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-handbag-blur.jpg",
+  { name: "Handbag brand", ref: "/ai-video/assets/cases/ref/handbag-ref.jpg", refAlt: "Product reference: leather tote from the front, side and close-up", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-handbag-blur.jpg",
     loop: "/ai-video/assets/videos/handbag.mp4", loopMobile: "/ai-video/assets/videos/handbag-m.mp4",
     film: "/ai-video/assets/videos/hero-handbag.mp4", filmMobile: "/ai-video/assets/videos/hero-handbag-m.mp4", poster: "/ai-video/assets/videos/hero-handbag.jpg",
     tag: "A city ad set for a leather handbag.",
     brief: "<b>The brief:</b> a campaign for a brand selling leather handbags. Show the bag as part of a confident city life, not as a product on a table. <b>Compared to a shoot:</b> a boutique, city streets, a café, a model, styling and a crew for the day. That is the kind of production this ad set skipped entirely.",
     stills: [1, 2, 3, 4, 5].map((i) => `/ai-video/assets/cases/handbag-${i}.jpg?v=2`) },
-  { name: "Ecom watch store", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-cascalia-blur.jpg",
+  { name: "Ecom watch store", ref: "/ai-video/assets/cases/ref/cascalia-ref.jpg", refAlt: "Product reference: watch on the wrist, front and back", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-cascalia-blur.jpg",
     loop: "/ai-video/assets/videos/cascalia.mp4", loopMobile: "/ai-video/assets/videos/cascalia-m.mp4",
     film: "/ai-video/assets/videos/hero-cascalia.mp4", filmMobile: "/ai-video/assets/videos/hero-cascalia-m.mp4", poster: "/ai-video/assets/videos/hero-cascalia.jpg",
     tag: "A launch campaign with quiet luxury.",
@@ -566,6 +566,7 @@ schedulePaint();
         <div class="cf-head cf-rise cf-d1">
           <h3>${c.name}</h3>
           <p class="cf-brief">${c.brief}</p>
+          ${c.ref ? `<figure class="cf-ref"><img src="${c.ref}" alt="${c.refAlt || "Product reference"}" loading="lazy" decoding="async"><figcaption><span class="cf-mono">Product reference</span>The real product the ad was built from.</figcaption></figure>` : ""}
         </div>
         <div class="cf-grid cf-rise cf-d2">${c.stills.slice(0, 5).map((s, k) => `<figure class="cf-g${k + 1}"><img src="${s}" alt="${c.name}, still ${k + 1}" loading="lazy" decoding="async"></figure>`).join("")}</div>
         <div class="cf-ctawrap"><a class="btn-primary cf-cta" href="#contact"><span>Get in touch</span></a></div>

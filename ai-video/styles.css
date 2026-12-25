@@ -518,6 +518,12 @@ main { position: relative; z-index: 3; }
 .cf-head h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(36px, 10vw, 52px); letter-spacing: -.035em; line-height: 1; }
 .cf-brief { margin: 18px 0 0; font-size: 16px; line-height: 1.55; color: #bfc8c2; max-width: 34ch; }
 .cf-brief b { color: var(--text); font-weight: 500; }
+/* small product-reference thumbnail under the brief: a detail, not a hero */
+.cf-ref { margin: 26px 0 0; display: flex; align-items: flex-end; gap: 14px; }
+.cf-ref img { width: min(46vw, 210px); height: auto; border-radius: 10px; border: 1px solid rgba(255,255,255,.08); opacity: .92; display: block; }
+.cf-ref figcaption { display: flex; flex-direction: column; gap: 6px; max-width: 16ch; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.cf-ref .cf-mono { color: var(--text); }
+@media (min-width: 821px) { .cf-ref img { width: 260px; } }
 .cf-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding: 6svh 4vw 0; }
 .cf-grid figure { margin: 0; border-radius: 14px; overflow: hidden; }
 .cf-grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
