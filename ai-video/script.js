@@ -58,7 +58,7 @@ const CASE_STUDIES = [
     tag: "A New Year's ad set for men's jewellery.",
     brief: "<b>The brief:</b> a New Year's sale ad set for a brand selling men's jewellery. Announce the sale without making the pieces feel discounted. <b>Compared to a shoot:</b> a beach at golden hour, a model, a drone and a camera crew would normally take a full production day and budget. None of it was booked here.",
     stills: [1, 2, 3, 4, 5].map((i) => `/ai-video/assets/cases/vacier-${i}.jpg?v=3`) },
-  { name: "Handbag brand", ref: "/ai-video/assets/cases/ref/handbag-ref.jpg", refAlt: "Working reference: leather tote from the front, the side and close up", refNote: "My working sheet for this campaign, so the bag stays the same in every shot: shape, stitching, logo.", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-handbag-blur.jpg",
+  { name: "Handbag brand", ref: "/ai-video/assets/cases/ref/handbag-ref.jpg", refAlt: "Working reference: leather tote from the front, the side and close up", refNote: "Working sheet for the campaign, so the bag stays the same in every shot: shape, stitching, logo.", aspect: 9 / 16, backdrop: "/ai-video/assets/videos/hero-handbag-blur.jpg",
     loop: "/ai-video/assets/videos/handbag.mp4", loopMobile: "/ai-video/assets/videos/handbag-m.mp4",
     film: "/ai-video/assets/videos/hero-handbag.mp4", filmMobile: "/ai-video/assets/videos/hero-handbag-m.mp4", poster: "/ai-video/assets/videos/hero-handbag.jpg",
     tag: "A city ad set for a leather handbag.",
@@ -567,7 +567,7 @@ schedulePaint();
           <h3>${c.name}</h3>
           <p class="cf-brief">${c.brief}</p>
           ${c.photos || c.ref ? `<div class="cf-making">
-            ${c.photos ? `<div class="cf-row cf-in-photos"><span class="cf-mono">All I needed</span><div class="cf-thumbs">${c.photos.map(([src, alt]) => `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">`).join("")}</div><p>A few photos of the product. Everything else in this campaign, I made.</p></div>` : ""}
+            ${c.photos ? `<div class="cf-row cf-in-photos"><span class="cf-mono">The only input</span><div class="cf-thumbs">${c.photos.map(([src, alt]) => `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">`).join("")}</div><p>A few photos of the product. Everything else in the campaign was built from these.</p></div>` : ""}
             ${c.ref ? `<figure class="cf-row cf-ref"><span class="cf-mono">Working reference</span><img src="${c.ref}" alt="${c.refAlt || "Working reference"}" loading="lazy" decoding="async"><figcaption>${c.refNote || ""}</figcaption></figure>` : ""}
           </div>` : ""}
         </div>
